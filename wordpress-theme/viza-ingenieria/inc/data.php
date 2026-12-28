@@ -36,21 +36,20 @@ function viza_default_images() {
 }
 
 /**
- * Logo SVG reutilizable.
+ * Logo oficial reutilizable.
  */
 function viza_logo_svg( $dark = false ) {
-	$bg = $dark ? '#1F314C' : '#0F223D';
+	$logo_url  = get_template_directory_uri() . '/assets/viza-logo.png';
 	$title_cls = $dark ? 'text-light-on-primary' : 'text-light-primary';
 	$sub_cls   = $dark ? 'text-light-on-primary-container' : 'text-steel-gray';
+	$box_cls   = $dark ? 'w-13 h-13 bg-white p-1' : 'w-12 h-12 bg-white';
 
 	ob_start();
 	?>
 	<span class="flex items-center gap-gutter-sm shrink-0">
-		<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
-			<rect width="36" height="36" rx="4" fill="<?php echo esc_attr( $bg ); ?>"></rect>
-			<path d="M8 10L15.5 26H19.5L27 10H22.6L17.5 21.4L12.4 10H8Z" fill="#FFFFFF"></path>
-			<rect x="8" y="27.5" width="20" height="2.5" fill="#E85D04"></rect>
-		</svg>
+		<span class="inline-flex items-center justify-center shrink-0 overflow-hidden rounded <?php echo esc_attr( $box_cls ); ?>">
+			<img src="<?php echo esc_url( $logo_url ); ?>" alt="Logo VIZA Ingeniería SPA" class="w-full h-full object-contain" />
+		</span>
 		<span class="flex flex-col leading-none">
 			<span class="font-headline text-title-lg tracking-tight <?php echo esc_attr( $title_cls ); ?>">VIZA</span>
 			<span class="font-label text-label-sm uppercase <?php echo esc_attr( $sub_cls ); ?>">Ingeniería SPA</span>

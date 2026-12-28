@@ -2,31 +2,24 @@ interface VizaLogoProps {
   variant?: 'light' | 'dark';
 }
 
+const LOGO_SRC = './assets/aistudio/image_a5c5d700.png';
+
 export function VizaLogo({ variant = 'light' }: VizaLogoProps) {
   const isDark = variant === 'dark';
 
   return (
     <span className="flex items-center gap-gutter-sm shrink-0">
-      <svg
-        width="36"
-        height="36"
-        viewBox="0 0 36 36"
-        fill="none"
-        aria-hidden="true"
-        className="shrink-0"
+      <span
+        className={`inline-flex items-center justify-center shrink-0 overflow-hidden rounded ${
+          isDark ? 'w-13 h-13 bg-white p-1' : 'w-12 h-12 bg-white'
+        }`}
       >
-        <rect
-          width="36"
-          height="36"
-          rx="4"
-          fill={isDark ? '#1F314C' : '#0F223D'}
+        <img
+          src={LOGO_SRC}
+          alt="Logo VIZA Ingeniería SPA"
+          className="w-full h-full object-contain"
         />
-        <path
-          d="M8 10L15.5 26H19.5L27 10H22.6L17.5 21.4L12.4 10H8Z"
-          fill="#FFFFFF"
-        />
-        <rect x="8" y="27.5" width="20" height="2.5" fill="#E85D04" />
-      </svg>
+      </span>
       <span className="flex flex-col leading-none">
         <span
           className={`font-headline text-title-lg tracking-tight ${

@@ -31,6 +31,20 @@ function viza_theme_setup() {
 add_action( 'after_setup_theme', 'viza_theme_setup' );
 
 /**
+ * Favicon oficial VIZA en pestaña del navegador.
+ */
+function viza_favicon_tag() {
+	$logo_path = get_template_directory() . '/assets/viza-logo.png';
+	if ( file_exists( $logo_path ) ) {
+		printf(
+			'<link rel="icon" type="image/png" href="%s" />' . "\n",
+			esc_url( get_template_directory_uri() . '/assets/viza-logo.png' )
+		);
+	}
+}
+add_action( 'wp_head', 'viza_favicon_tag' );
+
+/**
  * Encola fuentes Google, CSS compilado de Tailwind v4 y JavaScript interactivo.
  */
 function viza_enqueue_assets() {
