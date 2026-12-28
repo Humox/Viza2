@@ -1,0 +1,6 @@
+{
+  "name": "VIZA Ingeniería SPA",
+  "description": "Ingeniería, topografía, obras civiles y mantenimiento industrial y minero en Chile. Atención 24 horas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

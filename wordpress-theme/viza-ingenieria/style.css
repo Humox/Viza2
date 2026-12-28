@@ -1,0 +1,65 @@
+/*
+Theme Name: VIZA Ingeniería SPA
+Theme URI: https://github.com/
+Author: VIZA Ingeniería SPA
+Author URI: https://github.com/
+Description: Tema corporativo para VIZA Ingeniería SPA — Ingeniería, topografía, obras civiles, soldadura de HDPE, fibra de vidrio FRP y mantenimiento industrial y minero en Chile. Incluye portafolio de proyectos autoadministrable, filtros por categoría, galería interactiva con vista ampliada y formulario de cotización AJAX con botón flotante de WhatsApp.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: Apache-2.0
+Text Domain: viza-ingenieria
+*/
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.viza-lightbox-open {
+  overflow: hidden;
+}
+
+.viza-project-card-hidden {
+  display: none !important;
+}
+
+.viza-active-thumb {
+  border-width: 2px !important;
+  border-color: #B84300 !important;
+}
+
+.viza-focus-ring:focus-visible {
+  outline: 2px solid #0F223D;
+  outline-offset: 2px;
+}
+
+/* Safe WordPress Admin Bar offset for sticky header */
+.admin-bar .viza-sticky-header {
+  top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+  .admin-bar .viza-sticky-header {
+    top: 46px;
+  }
+}
+
+/* Extra safety rules for WordPress default image & typography resets */
+.viza-theme-root img {
+  max-width: 100%;
+}
+
+.viza-theme-root button {
+  background-image: none;
+}
+
+.viza-form-feedback-error {
+  color: #BA1A1A;
+  background-color: rgba(255, 219, 205, 0.4);
+  border: 1px solid rgba(186, 26, 26, 0.3);
+}
