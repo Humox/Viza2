@@ -23,7 +23,11 @@ $is_proyecto  = is_singular( 'viza_proyecto' );
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'bg-light-surface text-light-on-surface font-body antialiased viza-theme-root' ); ?>>
-<?php wp_body_open(); ?>
+<?php
+if ( function_exists( 'wp_body_open' ) ) {
+	wp_body_open();
+}
+?>
 <div class="min-h-screen flex flex-col">
 
 	<header class="viza-sticky-header sticky top-0 z-40 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">

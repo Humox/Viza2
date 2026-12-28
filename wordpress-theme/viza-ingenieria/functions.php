@@ -42,38 +42,50 @@ function viza_enqueue_assets() {
 	);
 
 	$theme_version = wp_get_theme()->get( 'Version' );
+	if ( empty( $theme_version ) ) {
+		$theme_version = '1.0.1';
+	}
 
-	wp_enqueue_style(
-		'viza-tailwind',
-		get_template_directory_uri() . '/assets/theme.css',
-		array( 'viza-google-fonts' ),
-		$theme_version
-	);
+	$css_path = get_template_directory() . '/assets/theme.css';
+	if ( file_exists( $css_path ) ) {
+		wp_enqueue_style(
+			'viza-tailwind',
+			get_template_directory_uri() . '/assets/theme.css',
+			array( 'viza-google-fonts' ),
+			$theme_version
+		);
+		$style_deps = array( 'viza-tailwind' );
+	} else {
+		$style_deps = array( 'viza-google-fonts' );
+	}
 
 	wp_enqueue_style(
 		'viza-style',
 		get_stylesheet_uri(),
-		array( 'viza-tailwind' ),
+		$style_deps,
 		$theme_version
 	);
 
-	wp_enqueue_script(
-		'viza-scripts',
-		get_template_directory_uri() . '/assets/theme.js',
-		array(),
-		$theme_version,
-		true
-	);
+	$js_path = get_template_directory() . '/assets/theme.js';
+	if ( file_exists( $js_path ) ) {
+		wp_enqueue_script(
+			'viza-scripts',
+			get_template_directory_uri() . '/assets/theme.js',
+			array(),
+			$theme_version,
+			true
+		);
 
-	wp_localize_script(
-		'viza-scripts',
-		'vizaConfig',
-		array(
-			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
-			'nonce'    => wp_create_nonce( 'viza_quote_nonce' ),
-			'whatsapp' => preg_replace( '/\D/', '', viza_opt( 'viza_whatsapp', '56997905211' ) ),
-		)
-	);
+		wp_localize_script(
+			'viza-scripts',
+			'vizaConfig',
+			array(
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'viza_quote_nonce' ),
+				'whatsapp' => preg_replace( '/\D/', '', viza_opt( 'viza_whatsapp', '56997905211' ) ),
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'viza_enqueue_assets' );
 
@@ -179,7 +191,7 @@ function viza_save_project_meta( $post_id ) {
 		update_post_meta( $post_id, '_viza_image_url', esc_url_raw( wp_unslash( $_POST['_viza_image_url'] ) ) );
 	}
 	if ( isset( $_POST['_viza_gallery_json'] ) ) {
-		update_post_meta( $post_id, '_viza_gallery_json', wp_unslash( $_POST['_viza_gallery_json'] ) );
+		update_post_meta( $post_id, '_viza_gallery_json', wp_slash( wp_unslash( $_POST['_viza_gallery_json'] ) ) );
 	}
 }
 add_action( 'save_post_viza_proyecto', 'viza_save_project_meta' );
@@ -232,7 +244,7 @@ function viza_seed_initial_content() {
 				update_post_meta( $post_id, '_viza_image_url', $proj['image'] );
 				update_post_meta( $post_id, '_viza_image_alt', $proj['image_alt'] );
 				update_post_meta( $post_id, '_viza_featured', $proj['featured'] );
-				update_post_meta( $post_id, '_viza_gallery_json', wp_json_encode( $proj['gallery'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+				update_post_meta( $post_id, '_viza_gallery_json', wp_slash( wp_json_encode( $proj['gallery'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
 			}
 		}
 	}

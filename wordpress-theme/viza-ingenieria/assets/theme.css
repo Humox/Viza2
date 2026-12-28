@@ -83,6 +83,7 @@
     --container-xs: 20rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
+    --container-4xl: 56rem;
     --container-5xl: 64rem;
     --container-7xl: 80rem;
     --tracking-tight: -.025em;
@@ -434,6 +435,10 @@
 @layer components;
 
 @layer utilities {
+  .visible {
+    visibility: visible;
+  }
+
   .absolute {
     position: absolute;
   }
@@ -506,6 +511,10 @@
     margin-bottom: var(--spacing-gutter-lg);
   }
 
+  .contents {
+    display: contents;
+  }
+
   .flex {
     display: flex;
   }
@@ -516,6 +525,10 @@
 
   .hidden {
     display: none;
+  }
+
+  .inline {
+    display: inline;
   }
 
   .inline-flex {
@@ -628,6 +641,10 @@
 
   .max-w-3xl {
     max-width: var(--container-3xl);
+  }
+
+  .max-w-4xl {
+    max-width: var(--container-4xl);
   }
 
   .max-w-5xl {
@@ -1089,6 +1106,13 @@
     line-height: var(--tw-leading, var(--text-display-lg-mobile--line-height));
     letter-spacing: var(--tw-tracking, var(--text-display-lg-mobile--letter-spacing));
     font-weight: var(--tw-font-weight, var(--text-display-lg-mobile--font-weight));
+  }
+
+  .text-headline-lg {
+    font-size: var(--text-headline-lg);
+    line-height: var(--tw-leading, var(--text-headline-lg--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-headline-lg--letter-spacing));
+    font-weight: var(--tw-font-weight, var(--text-headline-lg--font-weight));
   }
 
   .text-headline-lg-mobile {
